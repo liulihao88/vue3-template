@@ -1,0 +1,10 @@
+allowBuilds:
+  '@parcel/watcher': false
+  '@vue-office/excel': false
+  '@vue-office/pdf': false
+  core-js: false
+  es5-ext: false
+  esbuild: false
+  sybz-components: false
+  tesseract.js: false
+  vue-demi: false

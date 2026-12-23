@@ -131,6 +131,9 @@ importers:
       tesseract.js:
         specifier: ^7.0.0
         version: 7.0.0
+      tippy.js:
+        specifier: ^6.3.7
+        version: 6.3.7
       unplugin-icons:
         specifier: ^22.3.0
         version: 22.5.0(@vue/compiler-sfc@3.5.26)(vue-template-compiler@2.7.16)
