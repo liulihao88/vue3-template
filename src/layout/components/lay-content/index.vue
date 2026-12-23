@@ -71,11 +71,13 @@ const transitionMain = defineComponent({
         name: enterTransition ? 'pure-classes-transition' : transitionName,
         enterActiveClass: enterTransition ? `animate__animated ${enterTransition}` : undefined,
         leaveActiveClass: leaveTransition ? `animate__animated ${leaveTransition}` : undefined,
+        // Keep the incoming route visible while the previous page leaves.
+        // out-in can leave the outlet empty when cached route transitions race.
         mode: 'out-in',
         appear: true,
       },
       {
-        default: () => [this.$slots.default()],
+        default: () => this.$slots.default?.(),
       },
     )
   },

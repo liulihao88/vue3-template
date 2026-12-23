@@ -72,10 +72,9 @@ import SybzComponents from 'sybz-components'
 import 'sybz-components/style.css'
 import 'sybz-components/utilities.css'
 import * as utils from '@sybz-components/utils'
-Object.keys(utils).forEach((v) => {
-  app.config.globalProperties[v] = utils[v]
+Object.entries(utils).forEach(([name, utility]) => {
+  app.config.globalProperties[name] = utility
 })
-app.use(SybzComponents)
 import * as gFunc from '@/utils/gFunc.js'
 Object.keys(gFunc).forEach((v) => {
   app.config.globalProperties[v] = gFunc[v]
@@ -95,6 +94,7 @@ getPlatformConfig(app).then(async (config) => {
   app
     .use(MotionPlugin)
     .use(useElementPlus)
+    .use(SybzComponents)
     .use(Table)
     // .use(PureDescriptions)
     .use(useEcharts)

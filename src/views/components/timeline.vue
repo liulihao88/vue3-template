@@ -6,7 +6,7 @@ import { useRenderIcon } from '@/components/ReIcon/src/hooks'
 import Iphone from '~icons/ep/iphone'
 
 defineOptions({
-  name: 'TimeLine',
+  name: 'Timeline',
 })
 
 const { lastBuildTime } = __APP_INFO__
@@ -66,7 +66,7 @@ const activities = [
         </el-link>
       </div>
     </template>
-    <div class="flex">
+    <div class="timeline-columns">
       <el-timeline>
         <el-timeline-item
           v-for="(activity, index) in activities"
@@ -79,7 +79,7 @@ const activities = [
         </el-timeline-item>
       </el-timeline>
 
-      <el-timeline class="pl-40!">
+      <el-timeline>
         <el-timeline-item
           v-for="(activity, index) in activities"
           :key="index"
@@ -96,6 +96,13 @@ const activities = [
 </template>
 
 <style scoped>
+.timeline-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  min-width: 0;
+}
+
 .message {
   position: relative;
   box-sizing: border-box;
@@ -120,5 +127,10 @@ const activities = [
   border-color: var(--el-color-primary) transparent transparent;
   border-style: solid dashed dashed;
   border-width: 10px;
+}
+@media (max-width: 768px) {
+  .timeline-columns {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

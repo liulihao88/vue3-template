@@ -3,7 +3,7 @@ import { ref, watch } from 'vue'
 import splitpane from '@/components/ReSplitPane'
 
 defineOptions({
-  name: 'SplitPane',
+  name: 'SplitPaneLeftRight',
 })
 
 const showWhich = ref([1, 2])
@@ -39,57 +39,45 @@ const handleResize = (percent: number) => {
 </script>
 
 <template>
-  <div class="h-100%">
-    <s-basic-layout class="h-100%">
-      <template #header>
-        <s-title title="文件转换相亲">
-          <s-checkbox
-            v-model="showWhich"
-            :showAll="false"
-            :options="[
-              { label: '显示源文件试图', value: 1 },
-              { label: '显示转换结果', value: 2 },
-            ]"
-          />
-
-          <template #right />
-        </s-title>
+  <s-flex direction="column">
+    <s-title title="文件转换详情">
+      <template #append>
+        <s-checkbox
+          v-model="showWhich"
+          :showAll="false"
+          :options="[
+            { label: '显示源文件视图', value: 1 },
+            { label: '显示转换结果', value: 2 },
+          ]"
+        />
       </template>
-      <div class="split-pane h-100%">
-        <splitpane :splitSet="settingLR" @resize="handleResize">
-          <!-- #paneL 表示指定该组件为左侧面板 -->
-          <template #paneL>
-            <!-- 自定义左侧面板的内容 -->
-            <el-scrollbar class="pane-scrollbar">
-              <div class="pane-content f-ct-ct">A</div>
-            </el-scrollbar>
-          </template>
-          <!-- #paneR 表示指定该组件为右侧面板 -->
-          <template #paneR>
-            <!-- 再次将右侧面板进行拆分 -->
-            <el-scrollbar class="pane-scrollbar">
-              <div class="pane-content f-ct-ct">B</div>
-            </el-scrollbar>
-          </template>
-        </splitpane>
-      </div>
-    </s-basic-layout>
-  </div>
+    </s-title>
+    <div class="split-pane">
+      <splitpane :splitSet="settingLR" @resize="handleResize">
+        <!-- #paneL 表示指定该组件为左侧面板 -->
+        <template #paneL>
+          <!-- 自定义左侧面板的内容 -->
+          <el-scrollbar class="pane-scrollbar">
+            <div class="pane-content f-ct-ct">A</div>
+          </el-scrollbar>
+        </template>
+        <!-- #paneR 表示指定该组件为右侧面板 -->
+        <template #paneR>
+          <!-- 再次将右侧面板进行拆分 -->
+          <el-scrollbar class="pane-scrollbar">
+            <div class="pane-content f-ct-ct">B</div>
+          </el-scrollbar>
+        </template>
+      </splitpane>
+    </div>
+  </s-flex>
 </template>
 
 <style lang="scss" scoped>
 .split-pane {
-  height: 100%;
-  // width: 100%;
-  // height: calc(100vh - 300px);
-  // font-size: 50px;
-  // text-align: center;
-  // border: 1px solid #e5e6eb;
+  flex: 1;
+  min-height: 0;
   border: 1px solid var(--line);
-}
-
-.width-input {
-  margin-left: 12px;
 }
 
 .pane-scrollbar {
